@@ -16,15 +16,14 @@ const experienceData = [
         technologies: ["Next.js", "React.js", "TypeScript"],
     },
     {
-        company: "Oodaktar",
+        company: "Project Photon / Oodaktar",
         position: "Frontend App Developer",
         period: "Apr 2025 - Present",
         description: [
-            "Built frontend features for Patient & Assistant apps using React Native + Expo.",
-            "Developed Doctor Dashboard using Next.js.",
-            "Implemented Prescription Management System with dynamic forms & API integration.",
-            "Collaborated with backend team for REST API integration and testing.",
-            "Converted Figma designs into responsive, pixel-perfect UI for web & mobile.",
+            "Developed frontend features for an Apparel ERP covering merchandising, procurement, inventory, production, quality, shipment, finance, and accounting.",
+            "Implemented permission-based RBAC and multi-tenant support.",
+            "Developed Patient and Assistant apps, Doctor Dashboard, and Prescription System using React Native, Expo, and Next.js.",
+            "Built dynamic forms, dashboards, and responsive UIs from Figma designs, with REST API integration and testing.",
         ],
         technologies: [
             "React Native",
@@ -141,20 +140,23 @@ function ExperienceCard({ item, index }) {
 
                     <div className="relative z-10">
                         {/* Top */}
-                        <div className="flex flex-col gap-3 md:flex-row md:items-start md:justify-between">
+                        <div className="">
                             <div>
-                                <h3 className="text-xl font-bold md:text-2xl">
+                                <h3 className="text-xl font-bold md:text-2xl mb-3">
                                     {item.company}
                                 </h3>
 
-                                <p className="text-sm text-fuchsia-600 dark:text-fuchsia-400 md:text-base">
-                                    {item.position}
-                                </p>
+                                <div className="flex flex-col gap-3 md:flex-row md:items-start md:justify-between">
+                                    <p className="text-sm lg:text-lg text-fuchsia-600 dark:text-fuchsia-400 md:text-base py-1.5">
+                                        {item.position}
+                                    </p>
+                                    <div className="w-fit rounded-full border border-zinc-200 bg-zinc-50 px-3 py-1.5 text-xs text-zinc-600 dark:border-white/10 dark:bg-white/5 dark:text-zinc-300 md:px-4 md:py-2 md:text-sm">
+                                        {item.period}
+                                    </div>
+                                </div>
                             </div>
 
-                            <div className="w-fit rounded-full border border-zinc-200 bg-zinc-50 px-3 py-1.5 text-xs text-zinc-600 dark:border-white/10 dark:bg-white/5 dark:text-zinc-300 md:px-4 md:py-2 md:text-sm">
-                                {item.period}
-                            </div>
+
                         </div>
 
                         {/* Description */}

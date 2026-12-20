@@ -24,6 +24,32 @@ const projectsData = [
     },
     {
         id: 2,
+        title: "Foodelia",
+        description: "A Full-Stack Food Ordering and Restaurant Management Platform",
+        image: "/images/projects/foodelia.png",
+        techStack: [
+            "Next.js",
+            "TypeScript",
+            "Tailwind CSS",
+            "Express.js",
+            "Prisma",
+            "PostgreSQL",
+            "Better Auth",
+            "SWR",
+            "Nodemailer"
+        ],
+        liveLink: "https://foodelia.vercel.app",
+        clientGithub: "https://github.com/sarnali3515/foodelia-client",
+        serverGithub: "https://github.com/sarnali3515/food-hub-server",
+        features: [
+            "Built a full-stack food ordering platform with dedicated customer, provider, and admin dashboards, including secure authentication and role-based access.",
+            "Implemented meal browsing, restaurant discovery, search, category filtering, cart management, checkout, and order placement.",
+            "Enabled providers to manage restaurant profiles, menus, and incoming orders through a dedicated dashboard.",
+            "Developed admin controls for managing users, categories, and platform activities, with a responsive UI and dark/light theme support."
+        ]
+    },
+    {
+        id: 3,
         title: "QueryNest",
         description: "An alternative product information system",
         image: "/images/projects/project-2.png",
@@ -38,21 +64,7 @@ const projectsData = [
             "Added search functionality, dark/light theme toggling, and dynamic grid layouts for enhanced user experience."
         ]
     },
-    {
-        id: 3,
-        title: "Travel Trails",
-        description: "A Tourism Management Website",
-        image: "/images/projects/project-3.png",
-        techStack: ["React", "JavaScript", "MongoDB", "Firebase", "Tailwind"],
-        liveLink: "https://tourism-management-trails.web.app",
-        clientGithub: "https://github.com/sarnali3515/tourism-management-client",
-        serverGithub: "https://github.com/sarnali3515/tourism-management-server",
-        features: [
-            "Developed a user-friendly tourism website focused on Southeast Asia, featuring famous spots.",
-            "User can post and manage their posted spots by updating or removing the spots information.",
-            "Implemented secure user authentication and profile management features using Firebase for personalized experiences"
-        ]
-    },
+
     {
         id: 4,
         title: "EduMosaic",
@@ -70,18 +82,28 @@ const projectsData = [
     },
     {
         id: 5,
-        title: "QueryNest",
-        description: "An alternative product information system",
-        image: "/images/projects/project-2.png",
-        techStack: ["React", "JavaScript", "Node.js", "Express.js", "MongoDB", "Firebase", "JWT", "Tailwind"],
-        liveLink: "https://query-nest.web.app",
-        clientGithub: "https://github.com/sarnali3515/query-nest-client",
-        serverGithub: "https://github.com/sarnali3515/query-nest-server",
+        title: "Foodelia",
+        description: "A Full-Stack Food Ordering and Restaurant Management Platform",
+        image: "/images/projects/foodelia.png",
+        techStack: [
+            "Next.js",
+            "TypeScript",
+            "Tailwind CSS",
+            "Express.js",
+            "Prisma",
+            "PostgreSQL",
+            "Better Auth",
+            "SWR",
+            "Nodemailer"
+        ],
+        liveLink: "https://foodelia.vercel.app",
+        clientGithub: "https://github.com/sarnali3515/foodelia-client",
+        serverGithub: "https://github.com/sarnali3515/food-hub-server",
         features: [
-            "Developed a responsive Alternative Product Information System where user can post, modify, and remove product queries.",
-            "Users can recommend to a specific query post, can manage his recommendations and to save a query post, users can add a query to their favorite lists.",
-            "Implemented secure JWT authentication for user login and private routes.",
-            "Added search functionality, dark/light theme toggling, and dynamic grid layouts for enhanced user experience."
+            "Built a full-stack food ordering platform with dedicated customer, provider, and admin dashboards, including secure authentication and role-based access.",
+            "Implemented meal browsing, restaurant discovery, search, category filtering, cart management, checkout, and order placement.",
+            "Enabled providers to manage restaurant profiles, menus, and incoming orders through a dedicated dashboard.",
+            "Developed admin controls for managing users, categories, and platform activities, with a responsive UI and dark/light theme support."
         ]
     },
     {
@@ -140,6 +162,18 @@ export default function ProjectsCarousel() {
         const selectedProjects = projects.slice(0, numberOfProjectsToShow);
         setDisplayedProjects(selectedProjects);
     }, [projects, numberOfProjectsToShow]);
+
+    // Lock body scroll when modal is open
+    useEffect(() => {
+        if (modalProject) {
+            document.body.style.overflow = "hidden";
+        } else {
+            document.body.style.overflow = "";
+        }
+        return () => {
+            document.body.style.overflow = "";
+        };
+    }, [modalProject]);
 
     // GSAP animation for smooth rotation
     useEffect(() => {
@@ -423,8 +457,9 @@ export default function ProjectsCarousel() {
                     style={{ backdropFilter: "blur(4px)" }}
                 >
                     <div
-                        className="relative bg-white dark:bg-gray-900 rounded-xl overflow-hidden shadow-2xl max-w-3xl w-full max-h-[90vh] overflow-y-auto"
+                        className="relative bg-white dark:bg-gray-900 rounded-xl overflow-hidden shadow-2xl max-w-3xl w-full max-h-[90vh] overflow-y-auto overscroll-contain"
                         onClick={(e) => e.stopPropagation()}
+                        onWheel={(e) => e.stopPropagation()}
                     >
                         <button
                             className="absolute top-3 right-3 z-10 text-gray-900 dark:text-white text-xl bg-gray-200 dark:bg-black/50 rounded-full w-8 h-8 flex items-center justify-center hover:bg-gray-300 dark:hover:bg-black/70 transition-colors"
